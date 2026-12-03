@@ -1,0 +1,4 @@
+evidence_id,subject,source_type,published_date,accessed_date,claim,confidence,verification_notes
+EVD-0001,Exim Artis煤炭供应意向,Gmail邮件,2026-12-02,2026-12-03,供应商表示愿研究向敬业集团供应哈萨克斯坦煤炭；尚未提供煤种、矿山、COA或数量,中,原始邮件线程；需后续取得产品及生产来源证据
+EVD-0002,Qarmet不生产PCI,Gmail邮件,2026-11-30,2026-12-03,Qarmet联系人明确表示其煤矿不生产PCI,高,结论仅限PCI产品，不外推至其他煤种或铁矿石业务
+EVD-0003,Vorkutaugol联系人离职自动回复,Gmail邮件,2026-11-20,2026-12-03,自动回复称原员工不再在公司工作,高,仅证明联系人状态，不证明公司运营状态
