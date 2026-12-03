@@ -35,3 +35,10 @@
 
 ## 下一步
 先创建 GitHub 私有仓库 `Jingye-Procurement-AI`，再将本目录内容上传。仓库创建后，可继续加入数据库应用、导入工具和自动化测试。
+
+
+## 全球矿山地图（MVP）
+- 在线地图入口（启用 GitHub Pages 后）：https://librafans.github.io/Jingye-Procurement-AI/mine-map.html
+- 功能：按矿种和国家检索 OpenStreetMap 公开矿业地理标注，地图点选查看公开标签和来源。
+- 数据限制：地图覆盖率不完整，生产状态、产能、质量指标和供应商联系方式必须进一步核实；未公开字段不会猜测补齐。
+- 部署：仓库 Settings → Pages → Deploy from a branch → `main` / `/(root)` → Save。
