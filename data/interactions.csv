@@ -1,0 +1,5 @@
+interaction_id,supplier_id,date,direction,commodity,summary,next_action,action_status,source_reference
+INT-0001,SUP-0001,2026-12-02,收到邮件,煤炭供应,对方愿研究哈萨克斯坦煤炭供应，要求煤种/质量指标、月需求量、交货地点及WhatsApp/WeChat。,提供初步需求并索取COA、矿山/生产商名称、产能和物流方案,未处理,Gmail邮件线程：Повторный запрос: Jingye Group Китай
+INT-0002,SUP-0002,2026-11-30,收到邮件,PCI,Qarmet回复其煤矿不生产PCI。,关闭Qarmet的PCI线索；如需铁矿石另开独立调研,已处理,Gmail邮件线程：Coal Supply Inquiry – Low-Vol PCI
+INT-0003,SUP-0003,2026-11-20,收到自动回复,煤炭,原联系人已离职。,寻找有效销售联系人，不据此判断公司停产,待处理,Gmail自动回复：Vorkutaugol
+INT-0004,SUP-0004,2026-12-02,已发送邮件,FN20/FN30样品,已请求约2kg样品，等待对方确认寄送可行性。,等待回复；不得承诺长协，须先完成工厂样品检测,待处理,"Gmail线程：Follow-up: Production, Pricing and Sample Shipment – Ferroalloys"
