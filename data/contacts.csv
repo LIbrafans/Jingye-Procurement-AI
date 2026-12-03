@@ -1,0 +1,2 @@
+contact_id,supplier_id,contact_name,business_email,role,last_contact_date,source,verification_status
+CON-0001,SUP-0001,Даурен Нурбеков,office@eximartis.kz,商务联系人,2026-12-02,邮件签名及来信,待核实
