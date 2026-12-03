@@ -1,0 +1,2 @@
+project_id,project_name,supplier_id,country,commodity,development_stage,operator,owner,capacity_value,capacity_unit,capacity_basis,export_to_china_status,notes,source_reference
+MINE-0001,Exim Artis煤炭供应来源（具体矿山待提供）,SUP-0001,哈萨克斯坦,煤炭,待核实,待核实,待核实,待核实,,待核实,待核实,供应商尚未提供具体煤矿、COA或可供量,
