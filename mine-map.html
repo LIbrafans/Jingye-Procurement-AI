@@ -3,10 +3,11 @@
 </style></head><body><header><div class="brand">⛏ 敬业全球矿山地图<small>JINGYE GLOBAL MINE MAP · RESOURCE INTELLIGENCE</small></div><div class="online">● 联网地图 · OpenStreetMap</div></header><main><aside><h3>矿山检索</h3><label>矿种</label><div class="chips" id="types"><span class="chip active" data-type="coal">煤矿</span><span class="chip" data-type="iron">铁矿</span><span class="chip" data-type="alloy">合金矿</span><span class="chip" data-type="all">全部</span></div><label for="country">国家 / 地区</label><select id="country"><option value="WORLD">全球（OpenStreetMap已标注矿山）</option><option value="RU,KZ,UZ,KG,UA">重点区域（俄罗斯、中亚、乌克兰）</option><option value="RU">俄罗斯</option><option value="KZ">哈萨克斯坦</option><option value="UZ">乌兹别克斯坦</option><option value="KG">吉尔吉斯斯坦</option><option value="UA">乌克兰</option><option value="MN">蒙古</option><option value="TR">土耳其</option><option value="CN">中国</option><option value="ZA">南非</option><option value="AU">澳大利亚</option><option value="BR">巴西</option><option value="IN">印度</option></select><label for="keyword">矿山 / 公司关键词（可选）</label><input id="keyword" placeholder="例如：Raspadskaya、SSGPO"><div class="actions"><button id="search">联网搜索</button><button class="secondary" id="reset">重置</button></div><div id="message" class="note">选择矿种和区域后点击联网搜索。首次查询可能需要数秒。</div><div class="stats"><div class="stat"><b id="count">0</b><span>地图矿点</span></div><div class="stat"><b id="countrycount">5</b><span>当前国家数</span></div></div><h3>搜索结果</h3><div class="legend"><i class="dot" style="background:#e6a23c"></i>煤矿 <i class="dot" style="background:#e36c6c"></i>铁矿 <i class="dot" style="background:#58b99b"></i>合金矿</div><div id="results"></div><h3 style="margin-top:20px">数据口径</h3><p class="note">第一版使用 OpenStreetMap / Overpass API 实时检索公开矿业地理标注。覆盖率取决于当地地图数据，不代表全部矿山。地图标记不等于矿山正在生产；产能、指标、联系方式需二次核实。公开电话、邮箱和官网只有在地图数据中存在时才显示。</p><p class="note">地图 © OpenStreetMap contributors。</p></aside><div style="position:relative;min-width:0"><div id="map"></div><div class="mapnote">点击矿点查看资料卡；点击结果列表可定位。原始地图对象链接可用于追溯数据。</div></div></main><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script>
 const map=L.map('map').setView([48,65],3);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap contributors'}).addTo(map);let layer=L.layerGroup().addTo(map),type='coal';const countryNames={RU:'俄罗斯',KZ:'哈萨克斯坦',UZ:'乌兹别克斯坦',KG:'吉尔吉斯斯坦',UA:'乌克兰',MN:'蒙古',TR:'土耳其',CN:'中国',ZA:'南非',AU:'澳大利亚',BR:'巴西',IN:'印度'};document.querySelectorAll('.chip').forEach(e=>e.onclick=()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));e.classList.add('active');type=e.dataset.type});const colors={coal:'#e6a23c',iron:'#e36c6c',alloy:'#58b99b',other:'#8da7c7'};const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function classify(t){let s=Object.values(t).join(' ').toLowerCase();if(/coal|anthracite|lignite|coking|pci|уголь|煤/.test(s))return'coal';if(/iron.?ore|iron|hematite|magnetite|желез|铁矿/.test(s))return'iron';if(/manganese|chrom|nickel|niobium|vanadium|cobalt|molybdenum|марган|хром|никел|锰|铬|镍|铌|钒/.test(s))return'alloy';return'other'}function msg(s){document.getElementById('message').textContent=s}function draw(data){layer.clearLayers();let bounds=[],shown=0;const list=document.getElementById('results');list.innerHTML='';data.forEach(x=>{let t=x.tags||{},k=classify(t);if(type!=='all'&&k!==type)return;let lat=x.lat??x.center?.lat,lon=x.lon??x.center?.lon;if(!Number.isFinite(lat)||!Number.isFinite(lon))return;let name=t.name||t.operator||t['name:en']||'未命名矿业设施',phone=t.phone||t['contact:phone'],email=t.email||t['contact:email'],web=t.website||t['contact:website'];let url='https://www.openstreetmap.org/'+x.type+'/'+x.id;let html='<b>'+esc(name)+'</b><div class="popupmeta">矿种：'+({coal:'煤矿线索',iron:'铁矿线索',alloy:'合金矿线索',other:'其他矿业设施'}[k])+'<br>运营方：'+esc(t.operator||'未标注')+'<br>矿物标签：'+esc(t.mineral||t.resource||'未标注')+'<br>电话：'+(phone?'<a href="tel:'+esc(phone)+'">'+esc(phone)+'</a>':'未公开')+'<br>邮箱：'+(email?'<a href="mailto:'+esc(email)+'">'+esc(email)+'</a>':'未公开')+'<br>官网：'+(web?'<a target="_blank" rel="noopener" href="'+esc(web)+'">打开官网</a>':'未公开')+'<br>坐标：'+lat+', '+lon+'<br><a target="_blank" rel="noopener" href="'+url+'">查看 OSM 原始对象 ↗</a><br><small>生产状态、产能及供应能力尚未核实。</small></div>';let marker=L.circleMarker([lat,lon],{radius:7,color:colors[k]||colors.other,fillColor:colors[k]||colors.other,fillOpacity:.85,weight:2}).bindPopup(html).addTo(layer);bounds.push([lat,lon]);let el=document.createElement('div');el.className='result';el.innerHTML='<b>'+esc(name)+'</b><span>'+(countryNames[t['addr:country']]||t['addr:country']||'国家未标注')+' · '+({coal:'煤矿',iron:'铁矿',alloy:'合金矿',other:'矿业设施'}[k])+'</span>';el.onclick=()=>{map.setView([lat,lon],10);marker.openPopup()};list.appendChild(el);shown++});document.getElementById('count').textContent=shown;if(bounds.length)map.fitBounds(bounds,{padding:[30,30],maxZoom:6});if(!shown)list.innerHTML='<p class="note">没有找到符合当前矿种筛选的带坐标记录。可更换国家或选择“全部”。</p>'}
 async function search(){
+let btn=document.getElementById('search');btn.disabled=true;
+try{
 let selection=document.getElementById('country').value,kw=document.getElementById('keyword').value.trim().toLowerCase();
 let codes=selection==='WORLD'?[]:selection.split(',');
 document.getElementById('countrycount').textContent=selection==='WORLD'?'全球':codes.length;
-let btn=document.getElementById('search');btn.disabled=true;
 msg(selection==='WORLD'?'正在全球检索 OpenStreetMap 已标注的矿业设施，全球数据量较大，请耐心等待…':'正在查询所选国家的 OpenStreetMap 矿业数据…');
 let areaBlock='';
 if(codes.length){
@@ -24,39 +25,27 @@ let q='[out:json][timeout:180];\n'+areaBlock+
 'nwr["site"="mine"]'+areaFilter+';'
 ].join('\n')+
 ');\nout center tags;';
-
 let lastError='未知错误',data=null;
-const endpoints=[
-'https://overpass-api.de/api/interpreter',
-'https://overpass.kumi.systems/api/interpreter',
-'https://overpass.private.coffee/api/interpreter'
-];
+const endpoints=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://overpass.private.coffee/api/interpreter'];
 for(let i=0;i<endpoints.length;i++){
 try{
 msg('正在连接矿业数据服务（'+(i+1)+'/'+endpoints.length+'）…');
-const controller=new AbortController();
-const timer=setTimeout(()=>controller.abort(),210000);
+const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),210000);
 let res;
-try{
-res=await fetch(endpoints[i],{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:'data='+encodeURIComponent(q),signal:controller.signal});
-}finally{clearTimeout(timer);}
-if(!res.ok){let detail='';try{detail=(await res.text()).slice(0,180)}catch(e){};throw Error('HTTP '+res.status+(detail?'：'+detail:''));}
-let j=await res.json();
-if(!Array.isArray(j.elements))throw Error('接口返回格式异常');
-data=j.elements;
-break;
-}catch(e){
-lastError=e.name==='AbortError'?'请求超时':(e.message||'网络连接失败');
-}
+try{res=await fetch(endpoints[i],{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:'data='+encodeURIComponent(q),signal:controller.signal});}
+finally{clearTimeout(timer);}
+if(!res.ok){let detail='';try{detail=(await res.text()).slice(0,180);}catch(e){}throw Error('HTTP '+res.status+(detail?'：'+detail:''));}
+let j=await res.json();if(!Array.isArray(j.elements))throw Error('接口返回格式异常');
+data=j.elements;break;
+}catch(e){lastError=e.name==='AbortError'?'请求超时':(e.message||'网络连接失败');}
 }
 if(data===null)throw Error('所有备用数据服务均未能返回结果。最后错误：'+lastError);
 if(kw)data=data.filter(x=>JSON.stringify(x.tags||{}).toLowerCase().includes(kw));
 draw(data);
 let total=document.getElementById('count').textContent;
 msg('查询完成：OpenStreetMap 返回 '+data.length+' 条符合关键词的记录，当前矿种筛选后显示 '+total+' 个矿点。注意：这是全球公开地图标注数据，不代表全球矿山完整名录或实际生产状态。');
-}catch(e){
-msg('查询失败：'+e.message+'。请稍后重试；全球查询数据量较大，建议先按国家检索。');
-}finally{btn.disabled=false;}
+}catch(e){msg('查询失败：'+e.message+'。请稍后重试；全球查询数据量较大，建议先按国家检索。');}
+finally{btn.disabled=false;}
 }
 document.getElementById('search').onclick=search;document.getElementById('reset').onclick=()=>{document.getElementById('keyword').value='';document.getElementById('country').value='WORLD';document.querySelector('[data-type="coal"]').click();layer.clearLayers();document.getElementById('results').innerHTML='';document.getElementById('count').textContent='0';map.setView([48,65],3);msg('筛选已重置为全球检索。')};
 </script></body></html>
