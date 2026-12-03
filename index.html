@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#102b46">
+  <title>Jingye Procurement AI｜供应商数据库</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">JY</div><div><strong>Jingye Procurement AI</strong><span>采购情报工作台</span></div></div>
+      <div class="nav-label">工作空间</div>
+      <button class="nav-item active" data-view="suppliers"><span class="nav-icon">▦</span>供应商数据库</button>
+      <button class="nav-item" data-view="projects"><span class="nav-icon">⌂</span>矿山项目 <em>即将开放</em></button>
+      <button class="nav-item" data-view="contacts"><span class="nav-icon">♙</span>联系人 <em>即将开放</em></button>
+      <button class="nav-item" data-view="activity"><span class="nav-icon">◷</span>商务往来 <em>即将开放</em></button>
+      <div class="sidebar-bottom"><div class="secure"><span class="secure-dot"></span><div><b>本地数据模式</b><small>数据保存在当前浏览器</small></div></div><small class="version">个人工作台 · V0.1</small></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div class="crumb">采购管理 <span>/</span> <b>供应商数据库</b></div><div class="top-actions"><span class="today" id="today"></span><div class="avatar">JY</div></div></header>
+      <section class="page-heading"><div><div class="eyebrow">GLOBAL SOURCING · SUPPLIER INTELLIGENCE</div><h1>供应商数据库</h1><p>统一管理全球矿山、生产商及贸易商，持续跟踪合作进展与供应能力。</p></div><div class="heading-actions"><button class="btn btn-light" id="importBtn">↑ 导入 CSV</button><button class="btn btn-primary" id="addBtn">＋ 新增供应商</button><input type="file" id="fileInput" accept=".csv,text/csv" hidden></div></section>
+      <section class="stats" id="stats">
+        <article class="stat-card"><div class="stat-top"><span>供应商总数</span><span class="stat-icon blue">▦</span></div><strong id="totalCount">—</strong><small>当前数据库记录</small></article>
+        <article class="stat-card"><div class="stat-top"><span>已建立联系</span><span class="stat-icon green">↗</span></div><strong id="contactCount">—</strong><small>已联系及后续阶段</small></article>
+        <article class="stat-card"><div class="stat-top"><span>重点跟进</span><span class="stat-icon amber">◎</span></div><strong id="followCount">—</strong><small>询价、样品及合作阶段</small></article>
+        <article class="stat-card"><div class="stat-top"><span>待核实信息</span><span class="stat-icon red">!</span></div><strong id="verifyCount">—</strong><small>运营状态或来源待确认</small></article>
+      </section>
+      <section class="content-card">
+        <div class="content-head"><div><h2>供应商清单</h2><p>按国家、产品和合作阶段筛选；点击记录可查看或编辑。</p></div><div class="head-tools"><button class="btn btn-outline" id="exportBtn">↓ 导出 CSV</button><button class="btn btn-outline" id="resetBtn">恢复初始数据</button></div></div>
+        <div class="filters"><div class="search-wrap"><span>⌕</span><input id="searchInput" placeholder="搜索公司名称、国家、产品或备注…"></div><select id="countryFilter"><option value="">全部国家</option></select><select id="commodityFilter"><option value="">全部产品</option><option>PCI喷吹煤</option><option>无烟煤</option><option>炼焦煤</option><option>铁矿石</option><option>铁合金</option><option>煤炭</option></select><select id="statusFilter"><option value="">全部合作阶段</option><option>未联系</option><option>已联系</option><option>已回复</option><option>询价中</option><option>样品阶段</option><option>合作中</option><option>暂停</option><option>不符合要求</option></select></div>
+        <div class="table-meta"><span id="resultCount">显示 0 条记录</span><span>数据仅保存在当前浏览器，不会自动发送给任何人</span></div>
+        <div class="table-wrap"><table><thead><tr><th>公司 / 供应商</th><th>国家 / 地区</th><th>供应类型</th><th>主要产品</th><th>合作阶段</th><th>运营状态</th><th>最后跟进</th><th></th></tr></thead><tbody id="supplierRows"></tbody></table><div class="empty" id="emptyState" hidden><div class="empty-icon">⌕</div><b>没有找到匹配的供应商</b><p>请调整筛选条件，或新增一条供应商记录。</p></div></div>
+      </section>
+      <footer>Jingye Procurement AI <span>·</span> 内部采购工作台原型 <span>·</span> 请以可追溯来源核实所有供应商信息</footer>
+    </main>
+  </div>
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head"><div><div class="eyebrow">SUPPLIER PROFILE</div><h2 id="modalTitle">新增供应商</h2></div><button class="icon-btn" id="closeModal" aria-label="关闭">×</button></div>
+      <form id="supplierForm">
+        <input type="hidden" id="recordId">
+        <div class="form-grid">
+          <label class="span-2">公司名称 <b>*</b><input id="companyName" required placeholder="公司法定名称或公开名称"></label>
+          <label>国家 / 地区<input id="country" placeholder="例如：俄罗斯"></label>
+          <label>供应商类型<select id="supplierType"><option>矿山生产商</option><option>贸易商</option><option>加工厂</option><option>综合集团</option><option>生产商/待核实</option><option>待核实</option></select></label>
+          <label>主要产品<select id="commodity"><option>PCI喷吹煤</option><option>无烟煤</option><option>炼焦煤</option><option>铁矿石</option><option>铁合金</option><option>煤炭</option><option>其他</option></select></label>
+          <label>合作阶段<select id="relationship"><option>未联系</option><option>已联系</option><option>已回复</option><option>询价中</option><option>样品阶段</option><option>合作中</option><option>暂停</option><option>不符合要求</option></select></label>
+          <label class="span-2">运营状态<select id="operating"><option>正常运营已核实</option><option>试生产</option><option>建设中</option><option>勘探</option><option>暂停或停产</option><option>状态待核实</option></select></label>
+          <label>信息可信度<select id="confidence"><option>高</option><option>中</option><option>低</option></select></label>
+          <label>最后核实日期<input id="verifiedDate" type="date"></label>
+          <label class="span-2">下一步动作<textarea id="nextAction" rows="2" placeholder="例如：索取最新 COA、核实矿山来源及月度可供量"></textarea></label>
+          <label class="span-2">备注 / 核实说明<textarea id="notes" rows="3" placeholder="记录已确认事实、待核实事项；不要把推测写成事实。"></textarea></label>
+          <label class="span-2">来源链接或邮件主题<input id="source" placeholder="粘贴公开来源 URL 或填写邮件主题"></label>
+        </div>
+        <div class="form-note">带 * 为必填项。新增或修改只影响当前浏览器中的本地数据。</div>
+        <div class="modal-actions"><button type="button" class="btn btn-light" id="cancelModal">取消</button><button type="submit" class="btn btn-primary">保存记录</button></div>
+      </form>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
