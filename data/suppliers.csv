@@ -1,0 +1,5 @@
+supplier_id,company_name,country,supplier_type,commodities,relationship_status,operating_status,confidence,last_verified_date,next_action,notes,source_reference
+SUP-0001,Exim Artis,哈萨克斯坦,贸易商/供应商,煤炭,已回复,待核实,中,2026-12-02,提供目标煤种、质量指标、月度需求量和交货地点；索取产品COA及供应来源,2026-12-02邮件：愿研究供应，要求采购需求信息；尚无报价/产能确认,
+SUP-0002,Qarmet,哈萨克斯坦,综合集团/生产商,煤炭；铁矿石；钢铁,已回复,正常运营（集团）；PCI不生产,高,2026-11-30,PCI方向关闭；铁矿石业务另行核实,邮件明确煤矿不生产PCI；该结论仅针对PCI，不代表其他产品,
+SUP-0003,Vorkutaugol,俄罗斯,生产商/待核实,煤炭,已联系,状态待核实,中,2026-11-20,寻找新的有效销售联系人；核实可供煤种和出口能力,原联系人自动回复已离职；不代表公司停产,
+SUP-0004,AO合金供应商（法定名称待核实）,俄罗斯/待核实,生产商/待核实,铁合金：镍铁,样品阶段,状态待核实,中,2026-12-02,等待FN20或FN30约2kg样品安排及寄送条件,已发送样品请求；供应商尚待确认,
